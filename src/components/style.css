@@ -1,0 +1,205 @@
+/* Page layout */
+.request-page {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 8%;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background image */
+.request-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('./sindhyaaaa.jpeg');
+    background-position: center 25%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.7;
+    z-index: 0;
+}
+
+/* Soft gradient overlay */
+.request-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0.1) 0%,
+        rgba(255,255,255,0.35) 65%,
+        rgba(255,255,255,0.6) 100%
+    );
+    z-index: 1;
+}
+
+/* Card */
+.request-box {
+    position: relative;
+    z-index: 2;
+    background: white;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 35px 40px;
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.25),
+        inset 0 0 0 1px rgba(255,255,255,0.3);
+    transform: translateY(-40px);
+}
+
+/* Heading */
+.request-box h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #e63946;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 6px rgba(230, 57, 70, 0.3);
+}
+
+/* Bear GIF */
+.love-gif {
+    width: 90px;
+    display: block;
+    margin: 10px auto 15px;
+}
+
+/* Buttons */
+.btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 15px;
+    position: relative;
+}
+
+/* YES button */
+.yes-btn {
+    padding: 14px 38px;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff4d6d, #e63946);
+    color: white;
+    box-shadow: 0 8px 20px rgba(230,57,70,0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yes-btn:hover {
+    transform: scale(1.1);
+}
+
+/* NO button */
+.no-btn {
+    padding: 10px 22px;
+    font-size: 14px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: #ced4da;
+    color: #333;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+/* Success message */
+.success-msg p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* ========================= */
+/* 📱 Large Phones (≤ 768px) */
+/* ========================= */
+@media (max-width: 768px) {
+    .request-page {
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .request-box {
+        max-width: 90%;
+        padding: 30px 25px;
+        transform: translateY(-20px);
+    }
+
+    .request-box h1 {
+        font-size: 26px;
+    }
+
+    .love-gif {
+        width: 80px;
+    }
+
+    .btn-group {
+        gap: 20px;
+    }
+}
+
+/* ========================= */
+/* 📱 Small Phones (≤ 480px) */
+/* ========================= */
+@media (max-width: 480px) {
+    .request-box {
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .request-box h1 {
+        font-size: 22px;
+    }
+
+    .love-gif {
+        width: 70px;
+    }
+
+    .yes-btn {
+        padding: 12px 28px;
+        font-size: 16px;
+    }
+
+    .no-btn {
+        padding: 8px 18px;
+        font-size: 13px;
+    }
+
+    .request-page::before {
+        background-position: center 15%;
+    }
+}
+
+/* ========================= */
+/* 📲 Tablets (768px–1024px) */
+/* ========================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .request-page {
+        padding-right: 5%;
+    }
+
+    .request-box {
+        max-width: 380px;
+    }
+}
+
+/* ========================= */
+/* 🖥️ Large Screens (≥ 1440px) */
+/* ========================= */
+@media (min-width: 1440px) {
+    .request-page {
+        padding-right: 12%;
+    }
+
+    .request-box {
+        max-width: 450px;
+    }
+}
